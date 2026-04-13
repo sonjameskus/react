@@ -11,10 +11,23 @@ const Home = () => {
   useEffect(() => {
     const getMedia = async () => {
       try {
-      const json = await fetchData("test.json");
-      setMediaArray(json);
+        const mediaItems = await fetchData(
+          import.meta.env.VITE_MEDIA_API + "/media",
+        );
+        const mediaWithUsers = await Promise.all(
+          mediaItems.map(async (item) => {
+            const user = await fetchData(
+              import.meta.env.VITE_AUTH_API + "/users/" + item.user_id,
+            );
+            item.username = user.username;
+            return item;
+          }),
+        );
+        console.log(mediaWithUsers);
+
+        setMediaArray(mediaWithUsers);
       } catch (error) {
-        console.error("fetchData: ", + error.message);
+        console.error("fetchData: ", +error.message);
       }
     };
 

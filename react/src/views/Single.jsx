@@ -14,6 +14,7 @@ const Single = () => {
     <div>
       <button onClick={() => navigate(-1)}>Takaisin</button>
       <h2>{item.title}</h2>
+      <p>Owner: {item.username}</p>
       <img src={item.thumbnail} alt={item.description} />
     </div>
   );
