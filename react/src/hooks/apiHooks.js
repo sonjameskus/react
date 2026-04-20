@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+
 import { fetchData } from "../utils/fetchData";
 
 const useMedia = (loadMedia = true) => {
@@ -31,8 +32,27 @@ const useMedia = (loadMedia = true) => {
     if (loadMedia) {
       getMedia();
     }
-  }, []);
-  return { mediaArray };
+  }, [loadMedia]);
+
+  const postMedia = async (file, inputs, token) => {
+    const data = {
+      ...inputs,
+      ...file,
+    };
+
+    const options = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
+    };
+
+    return await fetchData(import.meta.env.VITE_MEDIA_API + "/media", options);
+  };
+
+  return { mediaArray, postMedia };
 };
 
 const useUser = () => {
@@ -47,30 +67,29 @@ const useUser = () => {
 
     return await fetchData(import.meta.env.VITE_AUTH_API + "/users", options);
   };
+
   const checkUser = async (username) => {
     return await fetchData(
       import.meta.env.VITE_AUTH_API + "/users/username/" + username,
     );
   };
 
-  const getUserByToken = async (token) => {
+  const getUserByToken = useCallback(async (token) => {
     const options = {
       headers: {
-        'Authorization': "Bearer " + token,
+        Authorization: `Bearer ${token}`,
       },
+
     };
     return await fetchData(
       import.meta.env.VITE_AUTH_API + "/users/token",
       options,
     );
-  };
 
-  const checkEmail = async (email) => {
-    return await fetchData(
-      import.meta.env.VITE_AUTH_API + "/users/email/" + email,
-    );
-  };
-  return { postUser, checkUser, getUserByToken, checkEmail };
+  }, []);
+  
+
+  return { postUser, checkUser, getUserByToken };
 };
 
 const useAuthentication = () => {
@@ -82,13 +101,37 @@ const useAuthentication = () => {
       },
       body: JSON.stringify(inputs),
     };
-    const loginResult = await fetchData(
+    return await fetchData(
       import.meta.env.VITE_AUTH_API + "/auth/login",
       fetchOptions,
     );
-    return loginResult;
   };
+
   return { postLogin };
 };
 
-export { useMedia, useUser, useAuthentication };
+const useFile = () => {
+  const postFile = async (file, token) => {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const fetchOptions = {
+      method: "POST",
+      headers: {
+        // huom tähän ei content-type headeria
+        Authorization: `Bearer ${token}`,
+      },
+      body: formData,
+    };
+
+    return await fetchData(
+      import.meta.env.VITE_UPLOAD_SERVER + "/upload",
+      fetchOptions,
+    );
+  };
+
+  return { postFile };
+};
+
+
+export { useMedia, useUser, useAuthentication, useFile };

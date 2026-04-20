@@ -1,0 +1,21 @@
+nav ul {
+  display: flex;
+  justify-content: space-evenly;
+  margin: 1rem 0;
+  padding: 0 2rem;
+}
+
+nav ul li {
+  list-style: none;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #bb0d0d;
+  font-weight: bold;
+}
+
+nav ul li a:hover {
+  color: #000000;
+  background-color: #bb0d0d;
+}

@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { useUserContext } from "../hooks/contextHooks";
+import "./Navigation.css";
 
 const Navigation = () => {
   const {user} = useUserContext();
@@ -19,12 +20,9 @@ const Navigation = () => {
         )}
         {user && (
           <>
-        
+
         <li>
           <Link to="/profile">Profile</Link>
-        </li>
-        <li>
-          <Link to="/single">Single</Link>
         </li>
         <li>
           <Link to="/upload">Upload</Link>

@@ -10,24 +10,31 @@ import Single from "./views/Single";
 import Upload from "./views/Upload";
 import Layout from "./components/Layout";
 import { UserProvider } from "./contexts/UserContext";
-import ProtectedRoute from './components/ProtectedRoute';
+import ProtectedRoute from "./components/ProtectedRoute";
 
 const App = () => {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
-    <UserProvider>
-      <Navigation />
-      <Routes>
-        <Route element={<Layout />} />
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/logout" element={<Logout />} />
-        <Route path="/profile" element={
-          <ProtectedRoute><Profile /></ProtectedRoute>} />
-        <Route path="/single" element={<Single />} />
-        <Route path="/upload" element={<ProtectedRoute><Upload /></ProtectedRoute>} />
-      </Routes>
+      <UserProvider>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/single" element={<Single />} />
+            <Route path="/upload" element={<Upload />} />
+            <Route
+              path="/profile"
+              element={
+                <ProtectedRoute>
+                  <Profile />
+                </ProtectedRoute>
+              }
+            />
+          </Route>
+
+          <Route path="/login" element={<Login />} />
+          <Route path="/logout" element={<Logout />} />
+        </Routes>
       </UserProvider>
     </BrowserRouter>
   );
