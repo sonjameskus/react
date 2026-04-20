@@ -1,9 +1,14 @@
+import LoginForm from '../components/LoginForm';
+import RegisterForm from '../components/RegisterForm';
+
+
 const Login = () => {
-    return (
-        <div>
-            <h1>Login</h1>
-        </div>
-    )
-}
+     return (
+    <>
+      <LoginForm/>
+      <RegisterForm/>
+    </>
+  );
+};
 
 export default Login;
